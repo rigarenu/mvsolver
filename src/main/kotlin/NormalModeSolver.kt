@@ -35,6 +35,8 @@ class NormalModeSolver {
     /**
      * 全ステージを引数の問題数ずつ解く
      *
+     * 旗、!、!!のレイアウトに対応、!!の場合+がないので解けはするがエラー終了するので注意
+     *
      * @param numOfSolve 1ステージ当たりの解く回数
      */
     fun solveAll(numOfSolve: Int) {
@@ -70,14 +72,6 @@ class NormalModeSolver {
             pointY += 40
         }
 
-        // +5 - +8
-        pointX = mvWindow.windowImagePoint.first + Plus5X.num
-        pointY = mvWindow.windowImagePoint.second + Plus5Y.num
-        for(i in 1 .. 4) {
-            enterAndSolve(Pair(pointX, pointY), numOfSolve)
-            pointX -= 40
-        }
-
         // #5 - #8
         pointX = mvWindow.windowImagePoint.first + Hash5X.num
         pointY = mvWindow.windowImagePoint.second + Hash5Y.num
@@ -86,9 +80,66 @@ class NormalModeSolver {
             pointX += 40
         }
 
+        // +5 - +8
+        pointX = mvWindow.windowImagePoint.first + Plus5X.num
+        pointY = mvWindow.windowImagePoint.second + Plus5Y.num
+        for(i in 1 .. 4) {
+            enterAndSolve(Pair(pointX, pointY), numOfSolve)
+            pointX -= 40
+        }
+
         // #+5 - #+8
         pointX = mvWindow.windowImagePoint.first + HashPlus5X.num
         pointY = mvWindow.windowImagePoint.second + HashPlus5Y.num
+        for(i in 1 .. 4) {
+            enterAndSolve(Pair(pointX, pointY), numOfSolve)
+            pointX += 40
+        }
+    }
+
+    /**
+     * 全ステージを引数の問題数ずつ解く
+     *
+     * +'、+'!のレイアウトに対応
+     *
+     * @param numOfSolve 1ステージ当たりの解く回数
+     */
+    fun solveAll2(numOfSolve: Int) {
+        // CD5 - UW8
+        var pointX = mvWindow.windowImagePoint.first + CD5X.num
+        var pointY = mvWindow.windowImagePoint.second + CD5Y.num
+        for(i in 1 .. 11) {
+            for(j in 1 .. 4) {
+                enterAndSolve(Pair(pointX, pointY), numOfSolve)
+                pointX += 40
+            }
+            pointX = mvWindow.windowImagePoint.first + CD5X.num
+            pointY += 40
+        }
+    }
+
+    /**
+     * 全ステージを引数の問題数ずつ解く
+     *
+     * ?、?!のレイアウトに対応
+     *
+     * @param numOfSolve 1ステージ当たりの解く回数
+     */
+    fun solveAll3(numOfSolve: Int) {
+        // X'5 - E'8
+        var pointX = mvWindow.windowImagePoint.first + CD5X.num
+        var pointY = mvWindow.windowImagePoint.second + CD5Y.num
+        for(i in 1 .. 8) {
+            for(j in 1 .. 4) {
+                enterAndSolve(Pair(pointX, pointY), numOfSolve)
+                pointX += 40
+            }
+            pointX = mvWindow.windowImagePoint.first + CD5X.num
+            pointY += 40
+        }
+
+        // #'5 - #'8
+        pointY += 40
         for(i in 1 .. 4) {
             enterAndSolve(Pair(pointX, pointY), numOfSolve)
             pointX += 40

@@ -55,5 +55,9 @@ enum class ConstantNum(val num: Int) {
 
     // #+5の座標
     HashPlus5X(520),
-    HashPlus5Y(560)
+    HashPlus5Y(560),
+
+    // CD5の座標
+    CD5X(440),
+    CD5Y(120)
 }
